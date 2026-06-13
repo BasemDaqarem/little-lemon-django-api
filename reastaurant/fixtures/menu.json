@@ -1,6 +1,6 @@
 [
   {
-    "model": "restaurant.menuitem",
+    "model": "reastaurant.menu",
     "pk": 1,
     "fields": {
       "title": "Greek Salad",
@@ -11,7 +11,7 @@
     }
   },
   {
-    "model": "restaurant.menuitem",
+    "model": "reastaurant.menu",
     "pk": 2,
     "fields": {
       "title": "Bruschetta",
@@ -22,7 +22,7 @@
     }
   },
   {
-    "model": "restaurant.menuitem",
+    "model": "reastaurant.menu",
     "pk": 3,
     "fields": {
       "title": "Lemon Dessert",
@@ -33,4 +33,3 @@
     }
   }
 ]
-

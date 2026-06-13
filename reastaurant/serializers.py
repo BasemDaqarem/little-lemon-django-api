@@ -3,12 +3,12 @@ from datetime import time
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import Booking, MenuItem
+from .models import Booking, Menu
 
 
-class MenuItemSerializer(serializers.ModelSerializer):
+class MenuSerializer(serializers.ModelSerializer):
     class Meta:
-        model = MenuItem
+        model = Menu
         fields = [
             "id",
             "title",
@@ -58,4 +58,3 @@ class BookingSerializer(serializers.ModelSerializer):
                 "Online bookings are limited to 12 guests."
             )
         return value
-

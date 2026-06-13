@@ -13,7 +13,7 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="{% url 'restaurant:home' %}" aria-label="Little Lemon API home">
+        <a class="brand" href="{% url 'reastaurant:index' %}" aria-label="Little Lemon API home">
             <span class="brand-mark" aria-hidden="true">LL</span>
             <span>Little Lemon</span>
         </a>
@@ -30,8 +30,8 @@
                     registration, token authentication, and table bookings.
                 </p>
                 <div class="actions">
-                    <a class="button primary" href="{% url 'restaurant:menu-list' %}">Browse menu API</a>
-                    <a class="button secondary" href="{% url 'restaurant:booking-list' %}">Booking API</a>
+                    <a class="button primary" href="{% url 'reastaurant:menu-list' %}">Browse menu API</a>
+                    <a class="button secondary" href="{% url 'reastaurant:booking-list' %}">Booking API</a>
                 </div>
             </div>
             <img src="{% static 'restaurant/images/restaurant-hero.png' %}" alt="Little Lemon restaurant dining room">
@@ -51,7 +51,7 @@
                     <span class="method auth">AUTH</span>
                     <h3>Users and tokens</h3>
                     <code>/auth/users/</code>
-                    <code>/auth/token/login/</code>
+                    <code>/restaurant/api-token-auth/</code>
                     <p>Register an account and generate a token for protected requests.</p>
                 </article>
                 <article>

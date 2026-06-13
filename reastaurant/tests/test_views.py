@@ -6,28 +6,29 @@ from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
-from restaurant.models import Booking, MenuItem
+from reastaurant.models import Booking, Menu
 
 
 User = get_user_model()
 
 
-class HomePageTests(APITestCase):
-    def test_django_serves_restaurant_homepage(self):
-        response = self.client.get(reverse("restaurant:home"))
+class IndexViewTests(APITestCase):
+    def test_django_serves_index_template(self):
+        response = self.client.get(reverse("reastaurant:index"))
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTemplateUsed(response, "index.html")
         self.assertContains(response, "Little Lemon API")
 
 
-class MenuApiTests(APITestCase):
+class MenuViewSetTests(APITestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(
             username="admin",
             email="admin@example.com",
             password="AdminPass123!",
         )
-        self.item = MenuItem.objects.create(
+        self.menu = Menu.objects.create(
             title="Greek Salad",
             price="12.50",
             inventory=20,
@@ -35,9 +36,9 @@ class MenuApiTests(APITestCase):
         )
 
     def test_anyone_can_list_and_retrieve_menu_items(self):
-        list_response = self.client.get(reverse("restaurant:menu-list"))
+        list_response = self.client.get(reverse("reastaurant:menu-list"))
         detail_response = self.client.get(
-            reverse("restaurant:menu-detail", args=[self.item.pk])
+            reverse("reastaurant:menu-detail", args=[self.menu.pk])
         )
 
         self.assertEqual(list_response.status_code, status.HTTP_200_OK)
@@ -53,18 +54,18 @@ class MenuApiTests(APITestCase):
             "featured": True,
         }
         anonymous_response = self.client.post(
-            reverse("restaurant:menu-list"),
+            reverse("reastaurant:menu-list"),
             payload,
             format="json",
         )
         self.client.force_authenticate(self.admin)
         create_response = self.client.post(
-            reverse("restaurant:menu-list"),
+            reverse("reastaurant:menu-list"),
             payload,
             format="json",
         )
         detail_url = reverse(
-            "restaurant:menu-detail",
+            "reastaurant:menu-detail",
             args=[create_response.data["id"]],
         )
         update_response = self.client.patch(
@@ -83,7 +84,7 @@ class MenuApiTests(APITestCase):
         self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
 
 
-class BookingApiTests(APITestCase):
+class BookingViewSetTests(APITestCase):
     def setUp(self):
         self.user = User.objects.create_user(
             username="maya",
@@ -96,7 +97,7 @@ class BookingApiTests(APITestCase):
             password="StrongPass123!",
         )
         self.token = Token.objects.create(user=self.user)
-        self.url = reverse("restaurant:booking-list")
+        self.url = reverse("reastaurant:booking-list")
         self.payload = {
             "first_name": "Maya",
             "last_name": "Patel",
@@ -117,7 +118,7 @@ class BookingApiTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
         create_response = self.client.post(self.url, self.payload, format="json")
         detail_url = reverse(
-            "restaurant:booking-detail",
+            "reastaurant:booking-detail",
             args=[create_response.data["id"]],
         )
         update_response = self.client.patch(
@@ -133,10 +134,7 @@ class BookingApiTests(APITestCase):
         self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
 
     def test_user_cannot_see_another_users_booking(self):
-        Booking.objects.create(
-            created_by=self.other_user,
-            **self.payload,
-        )
+        Booking.objects.create(created_by=self.other_user, **self.payload)
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.token.key}")
 
         response = self.client.get(self.url)
@@ -161,8 +159,8 @@ class BookingApiTests(APITestCase):
         self.assertIn("no_of_guests", response.data)
 
 
-class AuthenticationApiTests(APITestCase):
-    def test_user_registration_and_token_generation(self):
+class AuthenticationViewTests(APITestCase):
+    def test_user_registration_and_both_token_routes(self):
         registration_response = self.client.post(
             "/auth/users/",
             {
@@ -173,8 +171,16 @@ class AuthenticationApiTests(APITestCase):
             },
             format="json",
         )
-        token_response = self.client.post(
+        djoser_response = self.client.post(
             "/auth/token/login/",
+            {
+                "username": "newuser",
+                "password": "StrongPass123!",
+            },
+            format="json",
+        )
+        token_response = self.client.post(
+            reverse("reastaurant:api-token-auth"),
             {
                 "username": "newuser",
                 "password": "StrongPass123!",
@@ -186,6 +192,8 @@ class AuthenticationApiTests(APITestCase):
             registration_response.status_code,
             status.HTTP_201_CREATED,
         )
+        self.assertEqual(djoser_response.status_code, status.HTTP_200_OK)
+        self.assertIn("auth_token", djoser_response.data)
         self.assertEqual(token_response.status_code, status.HTTP_200_OK)
-        self.assertIn("auth_token", token_response.data)
+        self.assertIn("token", token_response.data)
 

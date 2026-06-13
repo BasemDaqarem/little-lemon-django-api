@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='MenuItem',
+            name='Menu',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=100, unique=True)),
@@ -47,7 +47,7 @@ class Migration(migrations.Migration):
             ],
             options={
                 'ordering': ['booking_date', 'booking_time'],
-                'indexes': [models.Index(fields=['booking_date', 'booking_time'], name='restaurant__booking_40ff65_idx')],
+                'indexes': [models.Index(fields=['booking_date', 'booking_time'], name='booking_date_time_idx')],
             },
         ),
     ]

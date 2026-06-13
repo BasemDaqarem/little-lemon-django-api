@@ -3,7 +3,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 
-class MenuItem(models.Model):
+class Menu(models.Model):
     title = models.CharField(max_length=100, unique=True)
     price = models.DecimalField(max_digits=6, decimal_places=2)
     inventory = models.PositiveIntegerField(default=0)
@@ -39,7 +39,10 @@ class Booking(models.Model):
     class Meta:
         ordering = ["booking_date", "booking_time"]
         indexes = [
-            models.Index(fields=["booking_date", "booking_time"]),
+            models.Index(
+                fields=["booking_date", "booking_time"],
+                name="booking_date_time_idx",
+            ),
         ]
 
     def __str__(self):
@@ -47,4 +50,3 @@ class Booking(models.Model):
             f"{self.first_name} {self.last_name} - "
             f"{self.booking_date} {self.booking_time}"
         )
-

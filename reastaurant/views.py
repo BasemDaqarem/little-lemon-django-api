@@ -1,28 +1,22 @@
-from django.views.generic import TemplateView
-from rest_framework import filters, generics, permissions, viewsets
+from django.shortcuts import render
+from rest_framework import filters, permissions, viewsets
 
-from .models import Booking, MenuItem
+from .models import Booking, Menu
 from .permissions import IsAdminOrReadOnly, IsBookingOwnerOrStaff
-from .serializers import BookingSerializer, MenuItemSerializer
+from .serializers import BookingSerializer, MenuSerializer
 
 
-class HomeView(TemplateView):
-    template_name = "restaurant/home.html"
+def index(request):
+    return render(request, "index.html")
 
 
-class MenuItemListCreateView(generics.ListCreateAPIView):
-    queryset = MenuItem.objects.all()
-    serializer_class = MenuItemSerializer
+class MenuViewSet(viewsets.ModelViewSet):
+    queryset = Menu.objects.all()
+    serializer_class = MenuSerializer
     permission_classes = [IsAdminOrReadOnly]
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ["title", "description"]
     ordering_fields = ["title", "price", "inventory"]
-
-
-class MenuItemDetailView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = MenuItem.objects.all()
-    serializer_class = MenuItemSerializer
-    permission_classes = [IsAdminOrReadOnly]
 
 
 class BookingViewSet(viewsets.ModelViewSet):
@@ -40,4 +34,3 @@ class BookingViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(created_by=self.request.user)
-

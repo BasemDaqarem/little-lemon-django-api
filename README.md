@@ -7,14 +7,23 @@ automated tests, and an Insomnia request collection.
 
 ## Rubric coverage
 
+- The Django project package is `littlelemon`.
+- The application package is named `reastaurant` to match the supplied rubric.
+- `INSTALLED_APPS` includes `reastaurant`, `rest_framework`, and `djoser`.
+- Template discovery includes `BASE_DIR / "templates"`, with `index.html`
+  rendered by the `index` view.
 - Django serves static HTML at `http://127.0.0.1:8000/restaurant/`.
 - MySQL is configured through environment variables and Docker Compose.
+- The data models are named `Menu` and `Booking` and are registered in admin.
+- `MenuSerializer` and `BookingSerializer` expose both models through the API.
+- `MenuViewSet` and `BookingViewSet` provide complete CRUD behavior.
+- `/restaurant/api-token-auth/` invokes DRF's `obtain_auth_token` view.
 - Menu APIs implement `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`.
 - Booking APIs implement authenticated `GET`, `POST`, `PUT`, `PATCH`, and
   `DELETE`, with records restricted to their owner.
 - Djoser provides user registration and token login/logout.
-- Automated tests cover static content, permissions, authentication, CRUD,
-  data isolation, and validation errors.
+- `test_models.py` and `test_views.py` cover models, static content,
+  permissions, authentication, CRUD, data isolation, and validation errors.
 - `insomnia/Little-Lemon-API.json` can be imported into Insomnia.
 
 ## API endpoints
@@ -30,6 +39,7 @@ automated tests, and an Insomnia request collection.
 | POST | `/auth/users/` | Public registration |
 | POST | `/auth/token/login/` | Public token generation |
 | POST | `/auth/token/logout/` | Authenticated |
+| POST | `/restaurant/api-token-auth/` | Public token generation |
 
 ## Quick start with SQLite
 
@@ -129,4 +139,3 @@ python manage.py test
 2. Run **Register user**, then **Generate auth token**.
 3. Paste `auth_token` from the response into the collection environment.
 4. Run menu and booking requests. Menu writes require an admin user.
-
