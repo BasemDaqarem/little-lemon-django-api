@@ -1,0 +1,73 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Little Lemon restaurant booking and menu API">
+    <title>Little Lemon API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700;800&family=Markazi+Text:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'restaurant/css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'restaurant:home' %}" aria-label="Little Lemon API home">
+            <span class="brand-mark" aria-hidden="true">LL</span>
+            <span>Little Lemon</span>
+        </a>
+        <a class="admin-link" href="/admin/">Admin</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Chicago restaurant platform</p>
+                <h1>Little Lemon API</h1>
+                <p>
+                    A secure Django REST API for menu management, customer
+                    registration, token authentication, and table bookings.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="{% url 'restaurant:menu-list' %}">Browse menu API</a>
+                    <a class="button secondary" href="{% url 'restaurant:booking-list' %}">Booking API</a>
+                </div>
+            </div>
+            <img src="{% static 'restaurant/images/restaurant-hero.png' %}" alt="Little Lemon restaurant dining room">
+        </section>
+
+        <section class="api-section" aria-labelledby="endpoints-heading">
+            <p class="eyebrow">Reviewer quick reference</p>
+            <h2 id="endpoints-heading">API endpoints</h2>
+            <div class="endpoint-grid">
+                <article>
+                    <span class="method get">GET</span>
+                    <h3>Menu</h3>
+                    <code>/restaurant/menu/</code>
+                    <p>Public list and detail access. Admin users can create, update, and delete items.</p>
+                </article>
+                <article>
+                    <span class="method auth">AUTH</span>
+                    <h3>Users and tokens</h3>
+                    <code>/auth/users/</code>
+                    <code>/auth/token/login/</code>
+                    <p>Register an account and generate a token for protected requests.</p>
+                </article>
+                <article>
+                    <span class="method post">CRUD</span>
+                    <h3>Table bookings</h3>
+                    <code>/restaurant/booking/tables/</code>
+                    <p>Authenticated customers can manage their own reservations with validation.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Little Lemon Restaurant API</p>
+        <p>Django REST Framework + MySQL</p>
+    </footer>
+</body>
+</html>
+

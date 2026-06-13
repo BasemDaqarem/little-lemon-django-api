@@ -1,0 +1,143 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-06-13T00:00:00.000Z",
+  "__export_source": "little-lemon-api",
+  "resources": [
+    {
+      "_id": "wrk_little_lemon",
+      "_type": "workspace",
+      "name": "Little Lemon API",
+      "description": "Menu, authentication, and table booking requests."
+    },
+    {
+      "_id": "env_little_lemon",
+      "_type": "environment",
+      "parentId": "wrk_little_lemon",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://127.0.0.1:8000",
+        "auth_token": "paste-token-from-login-response"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_little_lemon",
+      "name": "Authentication"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register user",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/users/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"reviewer\",\"email\":\"reviewer@example.com\",\"password\":\"StrongPass123!\",\"re_password\":\"StrongPass123!\"}"
+      },
+      "headers": [{"name": "Content-Type", "value": "application/json"}]
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Generate auth token",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/token/login/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"username\":\"reviewer\",\"password\":\"StrongPass123!\"}"
+      },
+      "headers": [{"name": "Content-Type", "value": "application/json"}]
+    },
+    {
+      "_id": "fld_menu",
+      "_type": "request_group",
+      "parentId": "wrk_little_lemon",
+      "name": "Menu"
+    },
+    {
+      "_id": "req_menu_list",
+      "_type": "request",
+      "parentId": "fld_menu",
+      "name": "List menu items",
+      "method": "GET",
+      "url": "{{ _.base_url }}/restaurant/menu/"
+    },
+    {
+      "_id": "req_menu_create",
+      "_type": "request",
+      "parentId": "fld_menu",
+      "name": "Create menu item (admin)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/restaurant/menu/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"title\":\"Pasta\",\"price\":\"14.50\",\"inventory\":20,\"description\":\"Fresh pasta\",\"featured\":false}"
+      },
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Token {{ _.auth_token }}"}
+      ]
+    },
+    {
+      "_id": "fld_booking",
+      "_type": "request_group",
+      "parentId": "wrk_little_lemon",
+      "name": "Bookings"
+    },
+    {
+      "_id": "req_booking_list",
+      "_type": "request",
+      "parentId": "fld_booking",
+      "name": "List my bookings",
+      "method": "GET",
+      "url": "{{ _.base_url }}/restaurant/booking/tables/",
+      "headers": [{"name": "Authorization", "value": "Token {{ _.auth_token }}"}]
+    },
+    {
+      "_id": "req_booking_create",
+      "_type": "request",
+      "parentId": "fld_booking",
+      "name": "Create booking",
+      "method": "POST",
+      "url": "{{ _.base_url }}/restaurant/booking/tables/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"first_name\":\"Maya\",\"last_name\":\"Patel\",\"email\":\"maya@example.com\",\"phone\":\"+1 312 555 0107\",\"booking_date\":\"2026-07-15\",\"booking_time\":\"19:00:00\",\"no_of_guests\":4,\"special_requests\":\"Window table\"}"
+      },
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Token {{ _.auth_token }}"}
+      ]
+    },
+    {
+      "_id": "req_booking_update",
+      "_type": "request",
+      "parentId": "fld_booking",
+      "name": "Update booking",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/restaurant/booking/tables/1/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"first_name\":\"Maya\",\"last_name\":\"Patel\",\"email\":\"maya@example.com\",\"phone\":\"+1 312 555 0107\",\"booking_date\":\"2026-07-15\",\"booking_time\":\"20:00:00\",\"no_of_guests\":5,\"special_requests\":\"Birthday dinner\"}"
+      },
+      "headers": [
+        {"name": "Content-Type", "value": "application/json"},
+        {"name": "Authorization", "value": "Token {{ _.auth_token }}"}
+      ]
+    },
+    {
+      "_id": "req_booking_delete",
+      "_type": "request",
+      "parentId": "fld_booking",
+      "name": "Delete booking",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/restaurant/booking/tables/1/",
+      "headers": [{"name": "Authorization", "value": "Token {{ _.auth_token }}"}]
+    }
+  ]
+}
+
